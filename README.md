@@ -1,59 +1,52 @@
-# Java TCP/UDP Chat Application
+# Java TCP and UDP Chat Application
 
-## Project description
+A client-server chat application written twice in Java, once with TCP sockets and once with UDP sockets, both with a Swing GUI.
 
-This project scaffolds a Java Swing chat application implemented twice: once with TCP sockets and once with UDP sockets.
+## Features
+- The server shows connected clients with their IP address and port
+- A message from any client is delivered to all clients
+- Clients can join and leave at any time without affecting the others
+- A client can send messages only while at least one other client is connected
 
 ## Requirements
-
-- JDK 17 or newer
-- Windows Command Prompt
+- JDK 17 or newer (Swing is built in)
 
 ## Compile
-
-Run:
-
-```bat
-scripts\compile.bat
-```
+- Windows: `scripts\compile.bat`
+- Linux/macOS: `./scripts/compile.sh`
 
 ## Run
+Start the server first, then start as many clients as you want (each in its own terminal).
 
-Start the server in one terminal:
+| Program | Windows | Linux/macOS |
+|---|---|---|
+| TCP server | `scripts\run-tcp-server.bat` | `./scripts/run-tcp-server.sh` |
+| TCP client | `scripts\run-tcp-client.bat` | `./scripts/run-tcp-client.sh` |
+| UDP server | `scripts\run-udp-server.bat` | `./scripts/run-udp-server.sh` |
+| UDP client | `scripts\run-udp-client.bat` | `./scripts/run-udp-client.sh` |
 
-```bat
-scripts\run-tcp-server.bat
-```
+Default ports: TCP `5000`, UDP `5001` (see `src/common/Config.java`). Clients connect to `localhost` by default; to use two computers, enter the server's IP address in the Host field and allow the port through the firewall.
 
-Start a TCP client in another terminal:
+## Automated protocol test
+With a server running:
 
-```bat
-scripts\run-tcp-client.bat
-```
+    javac -encoding UTF-8 -cp out -d out-test test/ProtocolTest.java
+    java -cp "out-test;out" ProtocolTest tcp      (or udp)
 
-Start the UDP server in one terminal:
+Use `:` instead of `;` on Linux/macOS.
 
-```bat
-scripts\run-udp-server.bat
-```
-
-Start a UDP client in another terminal:
-
-```bat
-scripts\run-udp-client.bat
-```
-
-Run the client script again for each additional client instance.
-
-## Default ports
-
-- TCP: `5000`
-- UDP: `5001`
+## Project structure
+- `src/tcp` TCP server, client handler, client
+- `src/udp` UDP server and client
+- `src/common` shared constants
+- `test` headless protocol test
+- `docs` code explanations, TCP vs UDP comparison, test plan, demo script
 
 ## Team members
-
 | Name | Role | Part |
-| --- | --- | --- |
-| | | |
-| | | |
-| | | |
+|---|---|---|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |

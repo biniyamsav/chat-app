@@ -1,15 +1,13 @@
 @echo off
 setlocal
 pushd "%~dp0.."
-
-if not exist out mkdir out
-for /r "src" %%f in (*.java) do (
-    javac -encoding UTF-8 -d out "%%f"
-    if errorlevel 1 (
-        popd
-        exit /b 1
-    )
-)
-
+if exist out rmdir /s /q out
+javac -encoding UTF-8 -sourcepath src -d out src\tcp\TCPServer.java src\tcp\TCPClient.java src\udp\UDPServer.java src\udp\UDPClient.java
+set RC=%ERRORLEVEL%
 popd
-echo Compilation succeeded.
+if not "%RC%"=="0" (
+  echo Compile FAILED
+  exit /b %RC%
+)
+echo Compile OK
+exit /b 0
