@@ -85,8 +85,8 @@ public class GuiTest {
                 Graphics2D g = img.createGraphics();
                 f.paint(g);
                 g.dispose();
-                new File("screenshots").mkdirs();
-                ImageIO.write(img, "png", new File("screenshots", fileName));
+                new File("out-test", "screenshots").mkdirs();
+                ImageIO.write(img, "png", new File(new File("out-test", "screenshots"), fileName));
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
@@ -253,7 +253,7 @@ public class GuiTest {
         shot(alice.frame, shortName + "-client-alice.png");
         shot(bob.frame, shortName + "-client-bob.png");
         shot(carol.frame, shortName + "-client-carol.png");
-        check("Screenshots saved in the screenshots folder", new File("screenshots", shortName + "-server.png").exists());
+        check("Screenshots saved in the screenshots folder", new File(new File("out-test", "screenshots"), shortName + "-server.png").exists());
 
         // 8. Server shuts down (calls the same stopServer() the window X button calls)
         Method stop = server.getClass().getDeclaredMethod("stopServer");
